@@ -1,0 +1,67 @@
+name: Build Lowdown for macOS
+
+# Builds the plugin on GitHub's Mac computers and hands you a zip with Lowdown.vst3.
+# Start it from the "Actions" tab: Build Lowdown for macOS > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+
+    steps:
+      - name: Get the project
+        uses: actions/checkout@v4
+
+      - name: Show the tools that are installed
+        run: |
+          sw_vers
+          xcodebuild -version
+          cmake --version
+
+      # One build that contains both an Intel (x86_64) and an Apple Silicon (arm64) version.
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Xcode \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+
+      - name: Build the plugin and the standalone app
+        run: cmake --build build --config Release --target Lowdown_VST3 Lowdown_Standalone --parallel 4
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          VST3="$(find build -type d -name 'Lowdown.vst3' -path '*Release*' | head -n 1)"
+          APP="$(find build -type d -name 'Lowdown.app' -path '*Release*' | head -n 1)"
+          echo "plugin: ${VST3}"
+          echo "app:    ${APP}"
+          test -n "${VST3}"
+
+          rm -rf package && mkdir -p package/Lowdown
+          cp -R "${VST3}" package/Lowdown/
+          if [ -n "${APP}" ]; then cp -R "${APP}" package/Lowdown/; fi
+          cp INSTALL-MAC.txt package/Lowdown/
+
+          # An ad-hoc signature (no Apple developer account needed) keeps macOS from calling the files damaged.
+          codesign --force --deep --sign - package/Lowdown/Lowdown.vst3
+          if [ -d package/Lowdown/Lowdown.app ]; then codesign --force --deep --sign - package/Lowdown/Lowdown.app; fi
+
+          echo "processor types inside the plugin:"
+          lipo -archs package/Lowdown/Lowdown.vst3/Contents/MacOS/Lowdown
+          codesign --verify --verbose=2 package/Lowdown/Lowdown.vst3
+
+          # zip with ditto so that file permissions survive
+          (cd package && ditto -c -k --sequesterRsrc --keepParent Lowdown ../Lowdown-mac.zip)
+          ls -la Lowdown-mac.zip
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lowdown-mac
+          path: Lowdown-mac.zip
+          if-no-files-found: error

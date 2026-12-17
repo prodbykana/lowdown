@@ -1,0 +1,7 @@
+--bg:#06121b; --bg2:#0a1b27; --panel:#0d202e; --panel2:#112a3b; --line:#1c3a4d; --line2:#15303f;
+  --ink:#dbe9f2; --dim:#8aa8ba; --mute:#62829a;
+  --acc:#ff7a30; --acc-ink:#1c0a02; --acc2:#3ccadb; --warn:#ffc233; --ok:#3fd6a0;
+  --roll-bg:#091823; --roll-alt:#0b1e2b; --roll-black:#06111a; --grid:#15303f; --grid-strong:#2a4d63;
+  --wave:#2fa8bc; --note:#ff7a30; --note-hi:#ffa25f; --note-ink:#1c0a02; --ghost:#3ccadb; --playhead:#eaf6ff;
+  --veil:rgba(6,18,27,.74); --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 2px 8px rgba(0,0,0,.35);
+  color-scheme:dark;

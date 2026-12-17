@@ -1,0 +1,29 @@
+LOWDOWN - install on a Mac (Intel or Apple Silicon)
+=====================================================
+
+This folder has Lowdown.vst3 (the plugin for FL Studio) and Lowdown.app (the same thing as a
+stand-alone program, handy to try it without FL Studio).
+
+1. Open Terminal (Applications > Utilities > Terminal) and go to this folder. The easy way:
+   type  cd  and a space, drag this folder onto the Terminal window, press Return.
+
+2. Paste these three lines, one after the other (press Return after each):
+
+     xattr -dr com.apple.quarantine Lowdown.vst3 Lowdown.app
+     mkdir -p ~/Library/Audio/Plug-Ins/VST3
+     cp -R Lowdown.vst3 ~/Library/Audio/Plug-Ins/VST3/
+
+   The first line tells macOS that you trust files you downloaded yourself (the plugin is not
+   signed by an Apple developer account, so without it macOS refuses to load it).
+
+3. FL Studio: Options > Manage plugins > Find installed plugins (Start scan).
+   Lowdown shows up in the list as an instrument. Add it to the channel rack like any
+   other instrument.
+
+4. Drag the MIDI or the 808 AUDIO tile from the bottom of the Lowdown window onto the
+   playlist or a channel. Files are kept in  Music/Lowdown .
+
+If PLAY is silent: in FL Studio open the plugin's wrapper settings (the small gear / arrow
+icon at the top left of the plugin window) and switch off "Smart disable".
+
+To remove Lowdown again: delete ~/Library/Audio/Plug-Ins/VST3/Lowdown.vst3

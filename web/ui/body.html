@@ -1,0 +1,99 @@
+<div class="ld" id="ld" data-mode="creative">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="dot" cx="20" cy="7.5" r="3.2"/><path d="M8.5 17.5a16 16 0 0 1 23 0"/><path d="M12.5 24a10.5 10.5 0 0 1 15 0"/><path d="M16.5 30.5a5 5 0 0 1 7 0"/></svg>
+      <div><div class="word">LOWDOWN</div><div class="tagline">808 note finder</div></div>
+    </div>
+    <div class="source" role="group" aria-label="Source file">
+      <span class="chip">Source</span>
+      <span class="fname" id="fname" title="">No sample loaded</span>
+      <button class="btn" id="btnLoad" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Load</button>
+      <button class="btn ghost" id="btnDemo" type="button">Demo</button>
+      <button class="btn ghost" id="btnClear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="sr">Clear</span></button>
+      <input id="file" type="file" hidden accept="audio/*,.mid,.midi,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.aif,.aiff,.opus,.webm">
+    </div>
+    <div class="tools">
+      <button class="icon" id="btnUndo" type="button" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="icon" id="btnRedo" type="button" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <div class="zoom" role="group" aria-label="Zoom"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomVal">100%</span><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
+      <button class="icon" id="btnTheme" type="button" aria-label="Switch light or dark theme"></button>
+    </div>
+  </header>
+
+  <section class="modebar" aria-label="Pattern settings">
+    <div class="seg mode" id="segMode" role="radiogroup" aria-label="Pattern mode"></div>
+    <div class="opt opt-creative"><span class="lab">Follow</span><div class="seg" id="segFollow" role="radiogroup" aria-label="Follow"></div></div>
+    <div class="opt opt-complex">
+      <div class="seg genres" id="segGenre" role="radiogroup" aria-label="Genre"></div>
+      <button class="btn acc" id="btnSpin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Spin</button>
+      <button class="btn" id="btnShuffle" type="button" aria-label="Random genre" title="Random genre and pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c2 0 3.2-1.6 4.2-3.3M21 7h-3.5c-1.8 0-3 1.2-3.9 2.7M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+      <div class="minis" id="minis"><div class="knob sm" data-k="density"></div><div class="knob sm" data-k="bounce"></div><div class="knob sm" data-k="slide"></div></div>
+    </div>
+    <div class="opt opt-sub"><span class="lab">Re-hit</span><div class="seg" id="segSub" role="radiogroup" aria-label="Sub style"></div></div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <div class="grid">
+    <aside class="rail left">
+      <section class="card readout" aria-label="Detected">
+        <h2>Detected<span class="r" id="srcKind"></span></h2>
+        <div class="rows">
+          <div class="cell"><div class="lab"><label for="keySel">Key</label><span class="badge" id="keyBadge">auto</span></div>
+            <div class="selbox"><span id="keyText">—</span><select id="keySel" aria-label="Key"></select></div></div>
+          <div class="cell"><div class="lab"><label for="bpmIn">Tempo</label><span class="badge" id="bpmBadge">detected</span><button class="linkish" id="bpmReset" type="button" hidden>auto</button></div>
+            <div class="row"><input class="num" id="bpmIn" inputmode="decimal" autocomplete="off" aria-label="Tempo in BPM" value="—"><button class="mini" id="bpmHalf" type="button" title="Half tempo">÷2</button><button class="mini" id="bpmDouble" type="button" title="Double tempo">×2</button></div></div>
+          <div class="cell"><div class="lab">Section</div><div class="val" id="secVal">Whole</div><button class="linkish" id="secReset" type="button" hidden>whole loop</button></div>
+          <div class="cell stats"><div><div class="lab">Notes</div><div class="val" id="noteCount">0</div></div><div id="checkBox"><div class="lab">To check</div><div class="val" id="checkCount">0</div></div></div>
+        </div>
+      </section>
+      <section class="card detect" aria-label="Bass detection">
+        <h2>Bass detect</h2>
+        <div class="knobs"><div class="knob" data-k="lp"></div><div class="knob" data-k="sens"></div><div class="knob" data-k="minlen"></div></div>
+      </section>
+    </aside>
+
+    <section class="card rollcard" aria-label="Pattern editor">
+      <div class="rollbox" id="rollbox"><div class="content" id="content"><canvas id="roll" tabindex="0" role="application" aria-label="808 pattern editor. Arrow keys move the selected notes, Delete removes them."></canvas></div><div class="empty" id="empty"><div><b>DROP A SAMPLE HERE</b>Any melody loop (wav, mp3, flac…) or a MIDI file. Lowdown finds the key, the chords and the bass, then writes the 808.</div></div></div>
+      <div class="rolltools">
+        <div class="grp"><span class="lab">Quantize</span><div class="seg" id="segQuant" role="radiogroup" aria-label="Quantize"></div></div>
+        <div class="grp"><div class="pair"><span class="lab">Low</span><div class="step" id="stLow"><button type="button" aria-label="Lower the low note">−</button><span>A4</span><button type="button" aria-label="Raise the low note">+</button></div></div>
+          <div class="pair"><span class="lab">High</span><div class="step" id="stHigh"><button type="button" aria-label="Lower the high note">−</button><span>C6</span><button type="button" aria-label="Raise the high note">+</button></div></div>
+          <div class="pair"><span class="lab">Oct</span><div class="step" id="stOct"><button type="button" aria-label="Octave down">−</button><span>0</span><button type="button" aria-label="Octave up">+</button></div></div></div>
+        <div class="grp"><span class="lab">Note names</span><div class="seg" id="segNames" role="radiogroup" aria-label="Note names"></div></div>
+      </div>
+      <p class="editnote">Click a note to hear it · drag up or down to re-pitch · drag its ends to retime (hold Alt to skip the snap) · double-click empty space to add · Delete removes · drag across the bar numbers to pick a section · Space plays</p>
+    </section>
+
+    <aside class="rail right">
+      <section class="card trial" aria-label="Trial playback">
+        <h2>Trial<span class="r" id="playState">stopped</span></h2>
+        <div class="speaker" id="speaker" aria-label="Speaker: drop your own 808 sample here">
+          <svg viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="cone-g" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="var(--bg2)"/><stop offset=".55" stop-color="var(--panel2)"/><stop offset="1" stop-color="var(--grid-strong)"/></radialGradient></defs>
+            <circle class="ring" cx="80" cy="80" r="77"/><circle class="halo" cx="80" cy="80" r="52"/><circle class="well" cx="80" cy="80" r="62"/>
+            <circle class="cone" cx="80" cy="80" r="46"/><circle class="cap" cx="80" cy="80" r="12"/>
+            <g class="scr"><circle cx="80" cy="9" r="2.2"/><circle cx="80" cy="151" r="2.2"/><circle cx="9" cy="80" r="2.2"/><circle cx="151" cy="80" r="2.2"/><circle cx="30" cy="30" r="2.2"/><circle cx="130" cy="30" r="2.2"/><circle cx="30" cy="130" r="2.2"/><circle cx="130" cy="130" r="2.2"/></g></svg>
+        </div>
+        <div class="spk-note" id="spkNote">Drop your own 808 on the speaker</div>
+        <div class="transport"><button class="btn" id="btnPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M7 4l13 8-13 8z"/></svg><span id="playLab">PLAY</span></button><button class="btn" id="btnSample" type="button" aria-pressed="false" title="Play the source sample along with the 808">+ Sample</button></div>
+        <div class="voice"><button class="arrow" id="voicePrev" type="button" aria-label="Previous sound">‹</button><button class="pick" id="voicePick" type="button" aria-haspopup="dialog"><small id="voiceGroup">Classic</small><strong id="voiceName">Boomer</strong></button><button class="arrow" id="voiceNext" type="button" aria-label="Next sound">›</button></div>
+        <div class="knobs five"><div class="knob" data-k="drive"></div><div class="knob" data-k="length"></div><div class="knob" data-k="glide"></div><div class="knob" data-k="l808"></div><div class="knob" data-k="lsample"></div></div>
+      </section>
+      <section class="card export" aria-label="Export">
+        <h2>Take it with you</h2>
+        <div class="tiles">
+          <div class="tile" id="dragMidi" draggable="true" role="button" tabindex="0" title="Drag into your DAW, or click to save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg><span class="t1">DRAG</span><span class="t2">MIDI</span><span class="t3" id="tileMidi">0 notes</span></div>
+          <div class="tile" id="dragWav" draggable="true" role="button" tabindex="0" title="Drag into your DAW, or click to save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h1.5M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg><span class="t1">DRAG</span><span class="t2">AUDIO</span><span class="t3" id="tileWav">wav</span></div>
+        </div>
+        <div class="save-row"><button class="btn" id="saveMid" type="button">Save .mid</button><button class="btn" id="saveWav" type="button">Save .wav</button></div>
+        <p class="fine" id="exportNote">The pattern of the selected section, at the tempo shown. The audio is the 808 on its own, 24-bit mono.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="busy" id="busy" role="status" aria-live="polite"><div class="box"><div class="ping"><i></i><i></i><i></i></div><p id="busyText">Listening…</p></div></div>
+  <div class="dropveil" id="dropveil">Drop a sample or a MIDI file</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="pop" id="soundPop" role="dialog" aria-label="Choose a sound"></div>
+  <div class="pop chordpop" id="chordPop" role="dialog" aria-label="Edit chord"></div>
+  <a id="dl" hidden></a>
+</div>
